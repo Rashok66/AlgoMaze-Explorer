@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Algo Maze Explorer</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    padding:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:50px;
+    background:#0f172a;
+    font-family:Arial,sans-serif;
+    color:white;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+/* MAZE CANVAS */
+
+canvas{
+    width:550px;
+    height:550px;
+    border:4px solid #38bdf8;
+    border-radius:16px;
+    background:white;
+    box-shadow:0 0 25px rgba(56,189,248,0.4);
+}
+
+/* CONTROL PANEL */
+
+.controls{
+
+    width:320px;
+
+    background:rgba(255,255,255,0.08);
+
+    padding:30px;
+
+    border-radius:20px;
+
+    backdrop-filter:blur(12px);
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+
+h2{
+    text-align:center;
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+/* INFO BOX */
+
+.info-box{
+
+    background:#1e293b;
+
+    padding:15px;
+
+    border-radius:12px;
+}
+
+h3{
+    margin:10px 0;
+    font-weight:normal;
+}
+
+/* BUTTONS */
+
+button{
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#38bdf8;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    transform:scale(1.03);
+
+    background:#0ea5e9;
+}
+
+/* COLORS */
+
+#score{
+    color:#4ade80;
+}
+
+#moves{
+    color:#fb7185;
+}
+
+#timer{
+    color:#facc15;
+}
+
+#status{
+    color:#f472b6;
+}
+
+#stage{
+    color:#a78bfa;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MAZE CANVAS -->
+
+<canvas id="mazeCanvas"></canvas>
+
+<!-- CONTROL PANEL -->
+
+<div class="controls">
+
+    <h2>Algo Maze Explorer</h2>
+
+    <div class="info-box">
+
+        <h3 id="stage">
+            Stage : 1
+        </h3>
+
+        <h3 id="level">
+            Level : Easy
+        </h3>
+
+        <h3 id="score">
+            Score : 0
+        </h3>
+
+        <h3 id="moves">
+            Moves : 0
+        </h3>
+
+        <h3 id="timer">
+            Time : 0s
+        </h3>
+
+        <h3 id="status">
+            Ready To Play
+        </h3>
+
+    </div>
+
+    <!-- GAME CONTROLS -->
+
+    <button id="solve">
+        Solve Using BFS
+    </button>
+
+    <button id="clear">
+        Clear Path
+    </button>
+
+    <!-- NAVIGATION -->
+
+    <button onclick="window.location.href='/menu'">
+        Back To Menu
+    </button>
+
+    <button onclick="window.location.href='/admin'">
+        Leaderboard
+    </button>
+
+    <button onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+<!-- LOGOUT -->
+
+<script>
+
+function logout(){
+
+    localStorage.clear();
+
+    window.location.href = "/";
+}
+
+</script>
+
+<!-- MAIN SCRIPT -->
+
+<script src="/static/app.js"></script>
+
+</body>
+
+</html>
